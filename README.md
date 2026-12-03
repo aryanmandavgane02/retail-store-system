@@ -1,5 +1,7 @@
 # Online Retail Store Management System
 
+[![Linux build and test](https://github.com/aryanmandavgane02/retail-store-system/actions/workflows/linux.yml/badge.svg)](https://github.com/aryanmandavgane02/retail-store-system/actions/workflows/linux.yml)
+
 A complete online store built with **Linux systems programming in C**, **MySQL** and **Apache**.
 Customers browse, buy, pay and track orders in the browser; staff manage inventory, orders and customers
 and read sales reports; a background daemon keeps stock and orders tidy.
@@ -51,6 +53,9 @@ make test       # 42 C unit tests (incl. producer-consumer, readers-writers, bar
 BASE=http://localhost ADMIN_EMAIL=… ADMIN_PASS=… tests/api_test.sh   # 73 end-to-end checks
                 # 92 with the daemon running (see docs/INSTALL.md)
 ```
+
+Every push is built, installed with `scripts/install.sh` and fully tested on Ubuntu 22.04 and 24.04 by
+GitHub Actions ([workflow](.github/workflows/linux.yml)). Development was done on macOS.
 
 The end-to-end suite includes a race in which 12 concurrent buyers compete for 4 units. Exactly 4
 orders succeed and stock never goes negative.
