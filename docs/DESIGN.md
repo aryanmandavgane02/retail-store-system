@@ -169,7 +169,7 @@ how to see each one running) is in **[OS_CONCEPTS.md](OS_CONCEPTS.md)**. Summary
 | Processes | CGI process per request (fork/exec, env, stdin/stdout); daemon double-fork + `setsid`; fork+exec report worker; `pipe`+`fork`+`dup2`+`execvp` gzip pipeline; `waitpid` and exit-status decoding (no zombies); `kill()`; signal masks + `sigwait()`; `nice(10)` for reports |
 | Memory | POSIX shared memory mapped with `mmap(MAP_SHARED)` into every process; separate address spaces after exec; copy-on-write fork |
 | Files | `flock` on logs; `flock` on the PID file; `O_CREAT\|O_EXCL` lock file; inode check (`stat` vs `fstat`) for log rotation; hard-link daily archive; atomic symlink swap; `opendir`/`readdir`/`lstat`/`unlink` retention; `lseek` tail; write-`fsync`-`rename`; `dup2`; `O_CLOEXEC`/`O_NONBLOCK` via `fcntl`; `termios` |
-| IPC & concurrency | pthreads; producer–consumer bounded buffer with `empty_slot`/`filled_slot` semaphores + mutex; mutex-protected critical section; readers–writers lock (monitor: mutex + condition variables); condition-variable timer; barrier; POSIX named semaphores (binary + counting); SysV message queue with priorities; pipes, self-pipe, FIFO; Unix domain socket server; deadlock prevention by lock ordering |
+| IPC & concurrency | pthreads; producer–consumer bounded buffer with `empty_slot`/`filled_slot` semaphores + mutex; mutex-protected critical section; readers–writers lock (monitor: mutex + condition variables); condition-variable timer; barrier; POSIX named semaphores (binary + counting); SysV message queue; pipes, self-pipe, FIFO; Unix domain socket server; deadlock prevention by lock ordering |
 
 ## 8. API reference
 
