@@ -2,6 +2,13 @@
 
 [![Linux build and test](https://github.com/aryanmandavgane02/retail-store-system/actions/workflows/linux.yml/badge.svg)](https://github.com/aryanmandavgane02/retail-store-system/actions/workflows/linux.yml)
 
+| | |
+|---|---|
+| **Student** | Aryan Mandavgane · IC2025017 |
+| **Course** | Operating Systems Lab · B Thangaraju |
+| **Repository** | https://github.com/aryanmandavgane02/retail-store-system |
+| **Linux test runs** | https://github.com/aryanmandavgane02/retail-store-system/actions |
+
 A complete online store built with **Linux systems programming in C**, **MySQL** and **Apache**.
 Customers browse, buy, pay and track orders in the browser; staff manage inventory, orders and customers
 and read sales reports; a background daemon keeps stock and orders tidy.
