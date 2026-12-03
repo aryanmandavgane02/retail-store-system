@@ -634,7 +634,7 @@ static void spawn_report_worker(void)
     rw_write_lock(&g_ds_lock);
     g_ds.report_runs++;
     if (failed) g_ds.report_failures++;
-    snprintf(g_ds.last_report, sizeof g_ds.last_report, "pid=%d exit=%d %s", (int)pid,
+    snprintf(g_ds.last_report, sizeof g_ds.last_report, "pid=%d exit=%d %.220s", (int)pid,
              WIFEXITED(status) ? WEXITSTATUS(status) : -1, out);
     rw_write_unlock(&g_ds_lock);
 }

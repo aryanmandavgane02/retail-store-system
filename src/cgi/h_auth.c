@@ -94,7 +94,7 @@ static int do_register(Req *req)
     long long id = db_last_id(&req->db);
     if (start_session(req, id) != 0)
         return db_fail(req);
-    snprintf(req->user.email, sizeof req->user.email, "%s", email);
+    snprintf(req->user.email, sizeof req->user.email, "%.190s", email);
     req->user.id = id;
     req->logged_in = 1;
     audit(req, "REGISTER customer id=%lld", id);
@@ -162,7 +162,7 @@ static int do_login(Req *req)
                       "WHERE id=?", "l", id);
     if (start_session(req, id) != 0)
         return db_fail(req);
-    snprintf(req->user.email, sizeof req->user.email, "%s", email);
+    snprintf(req->user.email, sizeof req->user.email, "%.190s", email);
     req->user.id = id;
     req->logged_in = 1;
     STATS_UPDATE(s->logins_ok++);

@@ -169,7 +169,7 @@ static int place_order(Req *req)
         mysql_free_result(res);
         if (stock < lines[i].qty) {
             db_rollback(&req->db);
-            snprintf(msg, sizeof msg, "Only %lld left of \"%s\"", stock, names[i]);
+            snprintf(msg, sizeof msg, "Only %lld left of \"%.150s\"", stock, names[i]);
             return send_error(req, 409, msg), 1;
         }
         total += prices[i] * lines[i].qty;

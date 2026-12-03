@@ -62,7 +62,8 @@ a2enmod -q cgid headers
 a2dissite -q 000-default >/dev/null 2>&1 || true
 a2ensite -q retailstore
 apache2ctl configtest
-systemctl reload apache2
+systemctl enable apache2 >/dev/null 2>&1 || true
+systemctl restart apache2   # restart: also loads the newly enabled modules, and works if it was stopped
 
 step "Starting the retailstored daemon"
 systemctl daemon-reload
