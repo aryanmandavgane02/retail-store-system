@@ -1,0 +1,21 @@
+[Unit]
+Description=Online Retail Store maintenance daemon (order expiry, stock alerts, reports)
+After=network.target mysql.service
+Wants=mysql.service
+
+[Service]
+# -f: stay in the foreground; systemd supervises the process itself.
+ExecStart=/opt/retailstore/bin/retailstored -f
+ExecReload=/bin/kill -HUP $MAINPID
+User=www-data
+Group=www-data
+Environment=RS_CONFIG=/etc/retailstore/retailstore.conf
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/var/log/retailstore /var/lib/retailstore
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

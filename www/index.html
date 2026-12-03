@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RetailStore — Shop</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="logo" href="#/">Retail<span>Store</span></a>
+    <form class="search" id="search-form" role="search">
+      <input type="search" id="search" placeholder="Search products, SKUs…" aria-label="Search products">
+    </form>
+    <span class="spacer"></span>
+    <nav id="nav">
+      <a href="#/">Shop</a>
+      <a href="#/cart">Cart<span class="badge-count" id="cart-count">0</span></a>
+      <span id="nav-user"></span>
+    </nav>
+  </header>
+
+  <main id="app" aria-live="polite"></main>
+
+  <script src="common.js"></script>
+  <script src="shop.js"></script>
+</body>
+</html>

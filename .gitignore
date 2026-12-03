@@ -1,0 +1,5 @@
+build/
+*.o
+*.tmp.*
+.DS_Store
+compile_flags.txt

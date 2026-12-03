@@ -1,0 +1,68 @@
+# Builds, installs and tests the whole system on a fresh Ubuntu machine:
+# the real install script, Apache + CGI, MySQL, the systemd daemon, and every test.
+name: Linux build and test
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  ubuntu:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, ubuntu-22.04]
+    runs-on: ${{ matrix.os }}
+    env:
+      ADMIN_EMAIL: admin@store.test
+      ADMIN_NAME: Store Admin
+      ADMIN_PASS: CiAdmin12345
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Prepare MySQL (GitHub's image ships it with a root password)
+        run: |
+          sudo systemctl start mysql
+          mysql -uroot -proot -e "ALTER USER 'root'@'localhost' IDENTIFIED WITH auth_socket;"
+          sudo mysql -e "SELECT VERSION();"
+
+      - name: Install with scripts/install.sh (builds and runs the C unit tests too)
+        run: sudo env ADMIN_EMAIL="$ADMIN_EMAIL" ADMIN_NAME="$ADMIN_NAME" RS_NEW_PASSWORD="$ADMIN_PASS" ./scripts/install.sh
+
+      - name: Services are up
+        run: |
+          systemctl is-active apache2 retailstored
+          curl -fsS http://localhost/api/categories
+          echo
+          sudo RS_CONFIG=/etc/retailstore/retailstore.conf /opt/retailstore/bin/store-admin status
+
+      - name: End-to-end tests (HTTP, daemon, message queue, FIFO, shared memory, semaphores, socket, signals)
+        run: |
+          sudo -E env MYSQL="mysql retailstore" \
+            STORE_ADMIN=/opt/retailstore/bin/store-admin \
+            LOG_DIR=/var/log/retailstore \
+            RS_CONFIG=/etc/retailstore/retailstore.conf \
+            BASE=http://localhost ADMIN_EMAIL="$ADMIN_EMAIL" ADMIN_PASS="$ADMIN_PASS" \
+            tests/api_test.sh
+
+      - name: Daemon stops cleanly
+        run: |
+          sudo systemctl stop retailstored
+          sudo tail -n 5 /var/log/retailstore/retailstored.log
+          sudo grep -q "stopped cleanly" /var/log/retailstore/retailstored.log
+
+      - name: Collect logs
+        if: always()
+        run: |
+          mkdir -p ci-logs
+          sudo cp -r /var/log/retailstore ci-logs/ 2>/dev/null || true
+          sudo cp /var/log/apache2/retailstore-error.log ci-logs/ 2>/dev/null || true
+          sudo journalctl -u retailstored --no-pager > ci-logs/retailstored-journal.txt 2>/dev/null || true
+          sudo chown -R "$USER" ci-logs
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: logs-${{ matrix.os }}
+          path: ci-logs

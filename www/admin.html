@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RetailStore — Admin</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="logo" href="admin.html">Retail<span>Store</span> <span class="muted small">Admin</span></a>
+    <span class="spacer"></span>
+    <nav>
+      <a href="index.html">View shop</a>
+      <span id="admin-user" class="small muted"></span>
+      <button class="linkbtn" data-action="logout">Log out</button>
+    </nav>
+  </header>
+
+  <div class="admin-shell hidden" id="shell">
+    <aside class="sidebar" id="sidebar">
+      <a href="#/dashboard">Dashboard</a>
+      <a href="#/products">Products &amp; stock</a>
+      <a href="#/orders">Orders</a>
+      <a href="#/customers">Customers</a>
+      <a href="#/reports">Reports</a>
+      <a href="#/system">System (live)</a>
+    </aside>
+    <main class="admin-main" id="app"></main>
+  </div>
+
+  <main id="login" class="hidden">
+    <div class="card narrow">
+      <h1>Admin login</h1>
+      <form id="login-form">
+        <label for="email">Email</label><input id="email" name="email" type="email" required autocomplete="username">
+        <label for="password">Password</label><input id="password" name="password" type="password" required autocomplete="current-password">
+        <p></p><button class="btn primary block" type="submit">Log in</button>
+      </form>
+      <p class="small muted">Admin accounts are created on the server with <code>store-admin create-admin</code>.</p>
+    </div>
+  </main>
+
+  <script src="common.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>
