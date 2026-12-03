@@ -24,7 +24,9 @@ jobs:
       - name: Prepare MySQL (GitHub's image ships it with a root password)
         run: |
           sudo systemctl start mysql
-          mysql -uroot -proot -e "ALTER USER 'root'@'localhost' IDENTIFIED WITH auth_socket;"
+          # A real Ubuntu install lets root in without a password; give the CI image's
+          # root password to every mysql client instead, so install.sh runs unchanged.
+          printf '[client]\nuser=root\npassword=root\n' | sudo tee /etc/mysql/conf.d/zz-ci-client.cnf > /dev/null
           sudo mysql -e "SELECT VERSION();"
 
       - name: Install with scripts/install.sh (builds and runs the C unit tests too)
