@@ -3,3 +3,7 @@ build/
 *.tmp.*
 .DS_Store
 compile_flags.txt
+
+# demo working files (only the final video is kept in the repo)
+demo/*
+!demo/demo-final.mp4

@@ -69,6 +69,7 @@ orders succeed and stock never goes negative.
 | [docs/INSTALL.md](docs/INSTALL.md) | Automatic and manual installation, configuration, HTTPS, troubleshooting |
 | [docs/USER_MANUAL.md](docs/USER_MANUAL.md) | Guide for customers, store staff and the server operator |
 | [docs/DEMO_SCRIPT.md](docs/DEMO_SCRIPT.md) | Scene-by-scene script for the demonstration video |
+| [demo/demo-final.mp4](demo/demo-final.mp4) | Demonstration video (4:46, narrated): shopping, payment, order tracking, admin, real-time alerts, the daemon and the OS concepts at work |
 
 ## Project layout
 
