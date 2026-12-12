@@ -1,6 +1,9 @@
-# Demonstration Video Script (about 8 minutes)
+# Live Demonstration Script (about 8 minutes)
 
-**Setup before recording**
+This is the full walkthrough for demonstrating the system live. The recorded video,
+[demo/demo-final.mp4](../demo/demo-final.mp4), is a 3-minute narrated version covering the main scenes.
+
+**Setup before the demo**
 * Fresh install with the sample catalogue and one admin account.
 * Two browser windows side by side: a normal window (customer) and a private window (admin).
 * A terminal with three tabs: `tail -f /var/log/retailstore/audit.log`, `tail -f /var/log/retailstore/retailstored.log`, and a free shell.
