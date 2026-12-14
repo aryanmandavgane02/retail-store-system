@@ -162,10 +162,11 @@ sudo rm -rf /etc/retailstore /var/log/retailstore /var/lib/retailstore
 The code is portable POSIX C, so it also builds on macOS with Homebrew:
 
 ```bash
-brew install mysql httpd
+brew install mysql httpd openssl@3
 make && make test
 ```
 
-Point a local `httpd.conf` at `www/` and `build/api.cgi` with `ScriptAlias /api /path/to/build/api.cgi`
-and `SetEnv RS_CONFIG /path/to/your.conf`, using `mod_cgi` and the `mpm_prefork` module.
-The project was developed and fully tested this way (MySQL on a local port, Apache on port 8088).
+To run the whole system locally (MySQL, Apache and the daemon) use `scripts/run-mac.sh start`;
+see "Run on macOS" in the [README](../README.md). It writes its own `httpd.conf` (Apache on port 8080 with
+`mod_cgi` and `mpm_prefork`, `ScriptAlias /api` pointing at `build/api.cgi`) and runs MySQL on port 3307,
+keeping all data in `.local/`. The project was developed and fully tested this way.

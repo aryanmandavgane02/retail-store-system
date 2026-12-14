@@ -7,3 +7,6 @@ compile_flags.txt
 # demo working files (only the final video is kept in the repo)
 demo/*
 !demo/demo-final.mp4
+
+# local macOS run data (scripts/run-mac.sh)
+.local/

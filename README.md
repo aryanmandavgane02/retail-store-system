@@ -52,6 +52,26 @@ sudo ./scripts/install.sh
 Then open `http://<server>/` (shop) and `http://<server>/admin.html` (admin).
 Demo card: `4111 1111 1111 1111`, any future expiry, CVV `123`.
 
+## Run on macOS (local demo)
+
+Needs Homebrew: `brew install mysql httpd openssl@3`. Then, from the project folder:
+
+```bash
+scripts/run-mac.sh start     # builds, starts MySQL (port 3307), Apache (port 8080) and the daemon
+```
+
+* Shop: <http://localhost:8080/>
+* Admin: <http://localhost:8080/admin.html>, login `admin@store.test` / `Admin@12345` (local demo account,
+  created on first start; set `ADMIN_EMAIL` / `ADMIN_PASS` before the first start to choose your own)
+
+`scripts/run-mac.sh stop` stops everything, `status` shows what is running, and `reset` deletes the local
+data for a fresh store. All local data lives in `.local/` (not committed). To use `store-admin`:
+
+```bash
+export RS_CONFIG=$PWD/.local/retailstore.conf
+build/store-admin status     # also: live, watch, reports, signal run
+```
+
 ## Build and test
 
 ```bash
