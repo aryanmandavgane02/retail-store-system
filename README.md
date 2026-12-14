@@ -72,6 +72,33 @@ export RS_CONFIG=$PWD/.local/retailstore.conf
 build/store-admin status     # also: live, watch, reports, signal run
 ```
 
+## Demo walkthrough
+
+A step-by-step tour of the features and the OS concepts, using the macOS setup above
+(on a Linux install, drop the `build/` prefix and use `RS_CONFIG=/etc/retailstore/retailstore.conf`).
+
+Open the shop in a normal browser window and the admin console in a **private window**: each window
+keeps its own login, so the customer and the admin can stay signed in side by side.
+In a second terminal tab, run `export RS_CONFIG=$PWD/.local/retailstore.conf` from the project folder first.
+
+| # | Do this | What it shows |
+|---|---|---|
+| 1 | Shop: browse categories, search, sign up, add two items to the cart | Catalogue and accounts served by the C API (one process per request) |
+| 2 | Terminal: `build/store-admin watch`, then place the order and pay with `4111 1111 1111 1111` (try `4000 0000 0000 0002` first for a decline) | Real-time events: CGI process → **message queue** → receiver thread → **bounded buffer** → worker thread → **FIFO** → this terminal |
+| 3 | Admin → Orders: Start processing → Mark shipped (tracking no.) → Mark delivered; then the customer's **My orders** | Order state machine and tracking timeline |
+| 4 | Admin → Products & stock: **Stock ±** down to the alert level, then open the Dashboard | Low-stock alert raised at once by a daemon worker, not on a timer |
+| 5 | `build/store-admin status` | Daemon state over a **Unix domain socket** |
+| 6 | `build/store-admin live`, or Admin → System (live) | Counters written by every CGI process into **POSIX shared memory**, guarded by a semaphore |
+| 7 | `build/store-admin signal run` | `kill(SIGUSR1)` → `sigwait()` in the daemon → maintenance runs now |
+| 8 | `rm -f .local/reports/inventory-$(date +%F).csv; build/store-admin signal run; sleep 2; build/store-admin reports` | Report worker (**fork + exec**, result through a **pipe**): today's snapshot is a **hard link** (same inode, 2 links); `sales-latest.csv.gz` is a **symlink** |
+| 9 | `ps -o pid,ppid,command -p $(cat .local/run/retailstored.pid)` and `ps -M -p $(cat .local/run/retailstored.pid)` (Linux: `ps -T -p …`) | Daemon's parent is PID 1 (double fork + `setsid`); its 7 threads |
+| 10 | `ipcs -q` | The System V message queue in the kernel |
+| 11 | `build/store-admin summary`, `build/store-admin low-stock` | Quick reports from the database |
+| 12 | `make test` | 42 unit tests, including producer–consumer, readers–writers and the barrier |
+
+Demo payment details: card `4111 1111 1111 1111` (approved) or `4000 0000 0000 0002` (declined), any future
+expiry and 3-digit CVV; UPI `name@bank` (approved) or `fail@upi` (declined). The gateway is simulated.
+
 ## Build and test
 
 ```bash
